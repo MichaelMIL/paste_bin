@@ -4,19 +4,37 @@ A tiny local paste-bin / file-drop server for your LAN. Paste text or upload
 files to this PC from any device on your network (phone, laptop, another PC),
 then list, download, or delete them from a simple web page.
 
-Single file, zero dependencies — Python 3 standard library only.
+Zero dependencies — Python 3 standard library only.
 
 ## Requirements
 
 - Python 3.9+ (no packages to install)
 
+## Project structure
+
+```
+paste_bin/
+├── README.md
+├── server.py              # convenience launcher (python3 server.py)
+├── pastebin/              # the application package
+│   ├── __init__.py        # package metadata
+│   ├── __main__.py        # CLI entry point (python3 -m pastebin)
+│   ├── config.py          # paths, upload limit, defaults
+│   ├── storage.py         # item storage: data/ folders + index.json
+│   ├── pages.py           # HTML rendering for the web UI
+│   └── handler.py         # HTTP routes and the server itself
+├── tests/
+│   └── test_pastebin.py   # unit + end-to-end tests
+└── data/                  # stored items (created at runtime, gitignored)
+```
+
 ## Usage
 
 ```bash
-python3 server.py                # start on port 8080, all interfaces
-python3 server.py -p 9000        # custom port
-python3 server.py -b 127.0.0.1   # this PC only (no LAN access)
-python3 server.py --help
+python3 -m pastebin              # start on port 8080, all interfaces
+python3 -m pastebin -p 9000      # custom port
+python3 -m pastebin -b 127.0.0.1 # this PC only (no LAN access)
+python3 server.py                # same thing, via the launcher script
 ```
 
 On startup it prints the local and network URLs, e.g.:
@@ -61,6 +79,12 @@ curl -F "file=@a.pdf" -F "file=@b.zip" http://<host>:8080/upload
 | `/raw/<id>` | GET | View a text paste (`?dl=1` to download) |
 | `/file/<id>/<name>` | GET | View a file (`?dl=1` to download) |
 | `/delete/<id>` | POST | Delete an item |
+
+## Tests
+
+```bash
+python3 -m unittest discover tests
+```
 
 ## Storage
 
