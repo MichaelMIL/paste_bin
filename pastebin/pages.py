@@ -94,13 +94,15 @@ PAGE = string.Template("""<!doctype html>
   .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgb(99 102 241 / .35); }
   .btn:active { transform: none; }
   #drop {
+    display: flex; flex-direction: column; align-items: center; gap: .35rem;
     border: 2px dashed var(--border); border-radius: 10px;
-    padding: 1.6rem 1rem; text-align: center; color: var(--muted);
+    padding: 1.8rem 1rem; text-align: center; color: var(--muted);
     cursor: pointer; transition: border-color .15s, background .15s;
   }
   #drop.over { border-color: var(--accent); background: rgb(99 102 241 / .08); }
   #drop input { display: none; }
-  #drop .big { font-size: 1.6rem; display: block; margin-bottom: .3rem; }
+  #drop .big { font-size: 2rem; line-height: 1; }
+  #drop #droptext { font-size: .9rem; }
   .items { padding: .4rem .4rem; }
   .item {
     display: flex; align-items: center; gap: .8rem;
