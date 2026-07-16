@@ -111,8 +111,8 @@ class TestServer(TempDataMixin, unittest.TestCase):
                               "application/x-www-form-urlencoded"})
         status, body = self.request("/")
         self.assertEqual(status, 200)
-        self.assertIn(b"text paste", body)
-        self.assertIn(b"Stored items (1)", body)
+        self.assertIn(b"Text paste", body)
+        self.assertIn(b'Stored items <span class="count">1</span>', body)
 
     def test_unknown_route_404(self):
         self.assertEqual(self.request("/nonsense")[0], 404)
