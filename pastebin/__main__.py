@@ -1,4 +1,4 @@
-"""CLI entry point: python3 -m pastebin [-p PORT] [-b ADDR]"""
+"""CLI entry point: python3 -m pastebin [-p PORT] [-b ADDR] [-d DIR]"""
 
 import argparse
 
@@ -17,9 +17,12 @@ def main():
     parser.add_argument("-b", "--bind", default=config.DEFAULT_BIND,
                         help=f"address to bind (default: {config.DEFAULT_BIND} "
                              "— all interfaces)")
+    parser.add_argument("-d", "--data", default=config.DATA_DIR, metavar="DIR",
+                        help="where to store pastes and files (default: ./data)")
     args = parser.parse_args()
     port = args.port if args.port is not None else (args.port_pos
                                                     or config.DEFAULT_PORT)
+    config.set_data_dir(args.data)
     serve(bind=args.bind, port=port)
 
 
